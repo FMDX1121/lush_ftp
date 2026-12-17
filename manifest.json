@@ -1,0 +1,51 @@
+{
+  "id": "ftp_server",
+  "name": "FTP 文件服务",
+  "version": "1.0.0",
+  "api_version": 1,
+  "author": "FMDX",
+  "description": "通过 FTP 协议访问文件管理器根目录。使用面板管理员账号登录。",
+  "entry": "main.py",
+  "plugin_class": "FtpServerPlugin",
+  "priority": 100,
+  "icon": "icon.png",
+  "permissions": [
+    "db.read",
+    "http.route"
+  ],
+  "requirements": {
+    "os": ["linux"]
+  },
+  "settings_schema": {
+    "enabled": {
+      "type": "bool",
+      "label": "启用 FTP 服务",
+      "default": false
+    },
+    "port": {
+      "type": "int",
+      "label": "FTP 控制端口",
+      "default": 2121
+    },
+    "pasv_min": {
+      "type": "int",
+      "label": "PASV 起始端口",
+      "default": 2122
+    },
+    "pasv_max": {
+      "type": "int",
+      "label": "PASV 结束端口",
+      "default": 2130
+    },
+    "external_ip": {
+      "type": "string",
+      "label": "外网 IP（留空自动检测）",
+      "default": ""
+    },
+    "readonly": {
+      "type": "bool",
+      "label": "只读模式（禁止上传/删除/重命名）",
+      "default": false
+    }
+  }
+}
